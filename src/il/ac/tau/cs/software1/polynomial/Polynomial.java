@@ -74,7 +74,7 @@ public class Polynomial {
 			if(n == mDegree && c == 0.0)
 			{
 				boolean found = false;
-				for(int i=n-1; i>0; i++)
+				for(int i=n-1; i>0; i--)
 				{
 					if(mCoefficients[i] != 0.0)
 					{
@@ -145,7 +145,7 @@ public class Polynomial {
 		double output = 0;
 		for(int i=0; i<mDegree+1; i++) 
 		{
-			output += Math.pow(output, i) * mCoefficients[i];
+			output += Math.pow(x, i) * mCoefficients[i];
 		}
 		return output;
 	}
