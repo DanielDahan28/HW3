@@ -72,7 +72,21 @@ public class Polynomial {
 		{
 			mCoefficients[n] = c;
 			if(n == mDegree && c == 0.0)
-				mDegree--;
+			{
+				boolean found = false;
+				for(int i=n-1; i>0; i++)
+				{
+					if(mCoefficients[i] != 0.0)
+					{
+						mDegree = i;
+						found = true;
+						break;
+					}
+				}
+				if(!found)
+						mDegree = 0;
+
+			}
 		}
 		else if(c != 0.0)
 		{
@@ -103,18 +117,7 @@ public class Polynomial {
 		double[] newCoefficients = new double[degree+1];
 		for(int i=0; i<degree+1; i++)
 		{
-			if(i < polDeg && i < mDegree)
-			{
-				newCoefficients[i] = polynomial.getCoefficient(i) + mCoefficients[i];
-			}
-			else if(i < polDeg)
-			{
-				newCoefficients[i] = polynomial.getCoefficient(i);
-			}
-			else
-			{
-				newCoefficients[i] = mCoefficients[i];
-			}
+			newCoefficients[i] = polynomial.getCoefficient(i) + this.getCoefficient(i);
 		}
 		return new Polynomial(newCoefficients);
 	}
