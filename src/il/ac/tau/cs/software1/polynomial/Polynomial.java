@@ -71,6 +71,8 @@ public class Polynomial {
 		if(n < mCoefficients.length)
 		{
 			mCoefficients[n] = c;
+			if(n > mDegree)
+				mDegree = n;
 			if(n == mDegree && c == 0.0)
 			{
 				boolean found = false;
