@@ -1,6 +1,9 @@
 package il.ac.tau.cs.software1.core;
 
+import java.util.ArrayList;
 import java.util.List;
+
+import javax.sound.sampled.AudioFileFormat.Type;
 
 /*
  * Static helper methods that work on lists of game objects
@@ -12,6 +15,12 @@ public class GameObjects {
 	// given type, in the same order. If there are no such objects, the new list is empty.
 	public static <T extends GameObject> List<T> findAll(List<? extends GameObject> objects, Class<T> type) {
 		// TODO (Question 13): implement
-		return null;
+		List<T> output = new ArrayList<T>();
+		for (GameObject gObj : objects) 
+		{
+			if(type.isInstance(gObj))
+				output.add(type.cast(gObj));	
+		} 
+		return output;
 	}
 }
