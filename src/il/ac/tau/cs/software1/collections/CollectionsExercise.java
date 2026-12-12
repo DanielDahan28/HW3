@@ -1,5 +1,6 @@
 package il.ac.tau.cs.software1.collections;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -10,9 +11,40 @@ public class CollectionsExercise {
 	 * @pre: mapsList != null && mapsList.size() > 0
 	 * @post: the given list and the maps in it are not changed
 	 */
+	
 	public static Map<Character, Integer> processDicts(List<Map<Character, Set<String>>> mapsList) { // Question 14
 		// TODO: implement
-		return null;
+		Map<Character, Integer> output = new HashMap<>();
+		Map<Character, Map<String, Integer>> united = new HashMap<>();
+		for (Map<Character,Set<String>> map : mapsList) 
+		{
+			for(Character c : map.keySet())
+			{
+				if(!united.containsKey(c))
+				{
+						united.put(c, new HashMap<String, Integer>());						
+				}
+				for(String s : map.get(c))
+				{
+					if(united.get(c).containsKey(s))
+						united.get(c).put(s, Integer.valueOf(united.get(c).get(s) + 1));
+					else
+						united.get(c).put(s, Integer.valueOf(1));
+				}
+			}
+		}
+
+		for(Character c : united.keySet())
+		{
+			int max = 0;
+			for(String s : united.get(c).keySet())
+			{
+				if(united.get(c).get(s) > max)
+					max = united.get(c).get(s);
+			}
+			output.put(c, Integer.valueOf(max));
+		}
+		return output;
 	}
 
 	/*
